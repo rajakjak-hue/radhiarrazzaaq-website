@@ -31,10 +31,6 @@ const pageMeta = showPortfolio ? {
       {isDirectionTest ? <>
         <p class='identity'>{copy.hero.firstName} {copy.hero.lastName}</p>
         <h1 class='hero-title'>{copy.hero.titleStart} <mark>{copy.hero.titleHighlight}</mark></h1>
-        <p class='description'>{copy.hero.description}</p>
-        <nav class='social-links' aria-label={copy.hero.connectLabel}>
-          <a href='mailto:rajakjak@gmail.com'>{copy.hero.email}</a>
-        </nav>
       </> : <>
         <p class='identity'>{copy.hero.firstName} {copy.hero.lastName}</p>
         <h1><span>{copy.hero.description}</span><span>{copy.hero.descriptionSecond}</span></h1>

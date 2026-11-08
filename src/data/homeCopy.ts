@@ -1,6 +1,7 @@
+// aislop-ignore-file code-quality/duplicate-block -- EN/ID copy objects share the same shape by design; text differs per language
 const englishHomeCopy = {
   meta: {
-    title: 'Google Ads & Landing Pages | Radhi Arrazzaaq',
+    title: 'Google Ads for Growing Businesses | Radhi Arrazzaaq',
     description: 'I help clinics and local businesses get enquiries with Google Ads and a landing page built to convert.',
     ogTitle: 'Google Ads That Turn Searches Into Enquiries',
     ogDescription: 'Google Ads and landing pages for clinics and local businesses, by Radhi Arrazzaaq.',
@@ -14,8 +15,8 @@ const englishHomeCopy = {
   hero: {
     firstName: 'Radhi',
     lastName: 'Arrazzaaq',
-    titleStart: 'Google Ads that turn searches into',
-    titleHighlight: 'enquiries',
+    titleStart: 'Google Ads for Growing Businesses |',
+    titleHighlight: 'Start Getting Enquiries',
     flowLabel: 'From Google search to enquiry',
     flowSteps: ['Google Search', 'Landing Page', 'WhatsApp Enquiry', 'Consultation'],
     description: 'I help clinics and local businesses get enquiries with Google Ads and a landing page built to convert.',
