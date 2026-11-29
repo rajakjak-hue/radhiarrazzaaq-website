@@ -25,7 +25,8 @@ Check `package.json` and `astro.config.mjs` for the exact installed versions and
 - 2026-11-08: homepage meta title set to `Radhi Arrazzaaq - Bio Link` (EN and ID), live at radhiarrazzaaq.com. Blog and Case Studies are greyed out in the header via `siteAvailability.mjs` (both `false`); owner will switch them on later.
 - 2026-11-08: workflow docs on `main` now describe the GitHub-driven Cloudflare flow; `.node-version` pins Node 22.16.0.
 - `aislop scan` score is 89/100, 0 errors. Remaining notes are dev-only dependency advisories; `aislop fix -f` needs owner go-ahead.
-- Owner tried a new Google Ads headline, a smaller hero title and a rewritten enquiry dialog, then rejected them and kept the existing live design. Those branches were deleted; do not redo them unless asked.
+- Owner tried a new Google Ads headline, a smaller hero title and a rewritten enquiry dialog, then rejected them and kept the existing live design; do not redo them unless asked. A bio-link rewrite ("Google Ads for Growing Businesses | Start Getting Enquiries", two WhatsApp buttons, smaller name) exists only as local git commits `cd38b7a`, `50443dc`, `c49f924`, not on GitHub.
+- 2026-11-29: owner is happy with the current main site. Full notes live in the Obsidian vault `~/Documents/obsidian-personal-projects/radhiarrazzaaq-website/` (start at `Home.md`).
 
 ## Pending / verify
 
@@ -33,15 +34,16 @@ Check `package.json` and `astro.config.mjs` for the exact installed versions and
 - Re-test the homepage scroll behavior on desktop and mobile, especially after layout or navigation changes.
 - The report-generation portal/tool is still an idea; requirements, data input, slide export format, and implementation have not been decided.
 - Follow the project's preview approval gate before production release.
-- Unpushed local files: `IDEA.md`, `MEMORY.md`, `.agents/product-marketing.md`, `.agents/skills/`. Owner has not said whether to commit or ignore them.
-- Unused starter files: `README.md`, `src/components/Welcome.astro`, `src/assets/astro.svg`. Not deleted.
-- Merged branches `bio-link-title` and `bio-link-title-v2` can be deleted.
+- Open idea, undecided: make the main site a contact-only bio page with subdomains for articles and work. Risks: SEO split, thin main page, structured data rework. Middle option: keep articles under `/articles/` on the main domain.
+- Client names and budgets are confidential; do not publish figures or names without clearance.
+- Remote branches are only `main` and `preview`.
 - Security to-do for owner: two-step login on GitHub and Cloudflare. Dependabot alerts not enabled yet (needs owner OK).
 
 ## Agreed working and design preferences
 
 - Treat agents as distinct roles: Product, Designer, Writer, and Engineer; Marketing is a fifth role when needed. The owner currently handles Product decisions.
 - Owner prefers short replies in simple words, friendly to a digital marketer. Caveman mode (full level, from `Others/ai-skills`) was requested on 2026-11-08 until told "stop caveman".
+- No website edit, commit or live deploy without an explicit "go". Describe changes in text first. One step and one question at a time.
 - Before merging to `main`, make sure the approved preview matches what will go live. Check the preview against the live site first (the live site had a local-only commit once).
 - Keep writing clear and concise. In casual discussion, explore ideas without automatically turning every thought into an implementation task.
 - Coding-only project workflow: work from local source and text-based checks. Do not open/control browsers or use screenshots/visual inspection; provide preview URLs for the owner to inspect.
