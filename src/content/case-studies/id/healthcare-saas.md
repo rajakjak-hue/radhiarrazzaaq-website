@@ -1,15 +1,15 @@
 ---
-lang: en
-translationKey: doctortool
-slug: doctortool
-title: "[TITLE: result + how, e.g. X qualified leads by changing Y]"
-summary: "[ONE LINE: what the project was and the main result]"
+lang: id
+translationKey: healthcare-saas
+slug: healthcare-saas-id
+title: "[JUDUL: hasil + cara]"
+summary: "[SATU KALIMAT]"
 seoTitle: "[SEO TITLE] | Radhi Arrazzaaq"
 seoDescription: "[SEO DESCRIPTION, about 150 characters]"
 publishDate: 2026-12-02
 draft: true
 client: "[CLIENT: one sentence, name only if cleared]"
-industry: "Healthcare SaaS"
+industry: "SaaS Kesehatan"
 resultHeadline: "[RESULT: one sentence Radhi can defend]"
 challenge: "[CHALLENGE: the problem and the constraint]"
 learned: "[WHAT I LEARNED and what I would do next]"

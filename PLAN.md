@@ -4,7 +4,7 @@ Written 2 December 2026 from a planning session. For the builder session. Read `
 
 ## Where Radhi is now
 
-- Early stage. Proof so far: DoctorTool (first pilot project) and current ELA work. Results are small and have many outside factors.
+- Early stage. Proof so far: the healthcare SaaS pilot (first pilot project, client name withheld) and current ELA work. Results are small and have many outside factors.
 - So: no paid call yet. Build trust first, add a fee after there are 3+ case studies or a few testimonials.
 - Case studies must be honest: only numbers Radhi can defend, label "early stage", always include "What I learned".
 
@@ -29,7 +29,7 @@ Page order (modelled on a published agency case study, adapted):
 Rules:
 
 - English and Indonesian versions, same as the blog (`/work/` and `/id/work/`).
-- Keep the `siteAvailability.caseStudies` gate. Flip it to `true` only when Radhi says so, after at least DoctorTool is written.
+- Keep the `siteAvailability.caseStudies` gate. Flip it to `true` only when Radhi says so, after at least the healthcare SaaS pilot is written.
 - Do not invent metrics or testimonials. Leave a clear placeholder and ask Radhi.
 
 ## Phase 2: lead capture (free)
@@ -60,5 +60,5 @@ Follow `AGENTS.md`: reset `preview` to match `main`, `npm run build`, `aislop sc
 ## Open questions for Radhi
 
 1. Which country do payments go through (Phase 4)?
-2. What numbers for DoctorTool and ELA are safe to publish?
+2. What numbers for the healthcare SaaS pilot and ELA are safe to publish?
 3. WhatsApp or email as the main contact for leads?
