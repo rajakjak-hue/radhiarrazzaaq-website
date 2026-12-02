@@ -7,7 +7,7 @@ summary: "[ONE LINE: what the project was and the main result]"
 seoTitle: "[SEO TITLE] | Radhi Arrazzaaq"
 seoDescription: "[SEO DESCRIPTION, about 150 characters]"
 publishDate: 2026-12-02
-draft: false
+draft: true
 client: "[CLIENT: one sentence, name only if cleared]"
 industry: "Healthcare SaaS"
 resultHeadline: "[RESULT: one sentence Radhi can defend]"
