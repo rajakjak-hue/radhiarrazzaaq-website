@@ -1,4 +1,4 @@
 export const siteAvailability = {
-  caseStudies: false,
+  caseStudies: true,
   blog: false,
 };

@@ -7,7 +7,7 @@ summary: "[SATU KALIMAT]"
 seoTitle: "[SEO TITLE] | Radhi Arrazzaaq"
 seoDescription: "[SEO DESCRIPTION, about 150 characters]"
 publishDate: 2026-12-02
-draft: true
+draft: false
 client: "[CLIENT: one sentence, name only if cleared]"
 industry: "SaaS Kesehatan"
 resultHeadline: "[RESULT: one sentence Radhi can defend]"
