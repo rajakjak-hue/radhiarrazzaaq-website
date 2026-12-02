@@ -1,0 +1,56 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import type { CaseStudyCopy } from '../data/caseStudyCopy';
+
+interface Props {
+  locale: 'en' | 'id';
+  alternateUrl: string;
+  copy: CaseStudyCopy;
+  entries: CollectionEntry<'caseStudies'>[];
+}
+
+const { locale, alternateUrl, copy, entries } = Astro.props;
+const prefix = locale === 'en' ? '/work/' : '/id/work/';
+---
+
+<Layout locale={locale} alternateUrl={alternateUrl} meta={copy.meta}>
+  <main id="main" class="case-index">
+    <header class="intro">
+      <p class="eyebrow">{copy.index.eyebrow}</p>
+      <h1>{copy.index.title}</h1>
+      <p class="lede">{copy.index.intro}</p>
+    </header>
+
+    {entries.length === 0 ? <p class="empty">{copy.index.empty}</p> : (
+      <ul class="cases">
+        {entries.map((entry) => (
+          <li>
+            <p class="meta">{entry.data.industry}</p>
+            <h2><a href={`${prefix}${entry.data.slug}/`}>{entry.data.title}</a></h2>
+            <p>{entry.data.summary}</p>
+            <a class="read-link" href={`${prefix}${entry.data.slug}/`}>{copy.index.readCase}<span aria-hidden="true"> →</span></a>
+          </li>
+        ))}
+      </ul>
+    )}
+  </main>
+</Layout>
+
+<style>
+  .case-index{width:min(1180px,calc(100% - 48px));margin:0 auto;padding:clamp(48px,8vw,100px) 0 110px;font-family:var(--font-body)}
+  .intro{max-width:860px;margin-bottom:clamp(48px,7vw,84px)}
+  .eyebrow{margin:0 0 20px;color:var(--blue);font-size:14px;font-weight:700;letter-spacing:.14em}
+  h1{margin:0;font-family:var(--font-heading);font-size:clamp(38px,5vw,68px);font-weight:700;line-height:1.05;letter-spacing:-.04em;text-wrap:balance}
+  .lede{max-width:680px;margin:24px 0 0;color:var(--muted);font-size:clamp(19px,1.9vw,23px);line-height:1.55}
+  .cases{display:grid;gap:0;margin:0;padding:0;list-style:none;border-top:1px solid var(--ink)}
+  .cases li{max-width:860px;padding:34px 0;border-bottom:1px solid var(--line)}
+  .meta{margin:0 0 12px;color:var(--blue);font-size:14px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+  h2{margin:0 0 12px;font-family:var(--font-heading);font-size:clamp(28px,3vw,40px);line-height:1.12;letter-spacing:-.03em}
+  h2 a{color:var(--ink);text-decoration:none}
+  h2 a:hover{color:var(--blue)}
+  .cases p:not(.meta){margin:0;color:var(--muted);font-size:19px;line-height:1.6}
+  .read-link{display:inline-block;margin-top:18px;color:var(--blue);font-size:17px;font-weight:700;text-underline-offset:5px}
+  .empty{color:var(--muted);font-size:20px}
+  @media (max-width:700px){.case-index{width:min(100% - 28px,1180px)}}
+</style>

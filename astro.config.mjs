@@ -9,7 +9,7 @@ export default defineConfig({
   integrations: [sitemap({
     filter: (page) => {
       const path = new URL(page).pathname;
-      if (!siteAvailability.caseStudies && ['/work/', '/id/work/'].includes(path)) return false;
+      if (!siteAvailability.caseStudies && (path.startsWith('/work/') || path.startsWith('/id/work/'))) return false;
       if (!siteAvailability.blog && (path.startsWith('/blog/') || path.startsWith('/id/blog/'))) return false;
       return true;
     },

@@ -1,0 +1,13 @@
+---
+import { getCollection } from 'astro:content';
+import { siteAvailability } from '../../../../siteAvailability.mjs';
+import CaseStudyIndexPage from '../../../components/CaseStudyIndexPage.astro';
+import { caseStudyCopy } from '../../../data/caseStudyCopy';
+
+if (!siteAvailability.caseStudies) return Astro.redirect('/id/');
+
+const entries = (await getCollection('caseStudies', ({ data }) => data.lang === 'id' && !data.draft))
+  .sort((a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf());
+---
+
+<CaseStudyIndexPage locale="id" alternateUrl="/work/" copy={caseStudyCopy.id} entries={entries} />

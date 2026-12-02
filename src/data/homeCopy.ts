@@ -1,3 +1,4 @@
+// aislop-ignore-file code-quality/duplicate-block -- EN/ID copy objects share the same shape by design; text differs per language
 const englishHomeCopy = {
   meta: {
     title: 'Radhi Arrazzaaq - Bio Link',
