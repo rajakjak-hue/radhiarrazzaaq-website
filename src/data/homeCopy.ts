@@ -26,15 +26,7 @@ const englishHomeCopy = {
   about: {
     eyebrow: 'ABOUT',
     title: 'Hi, I’m Radhi.',
-    body: [
-      'I help tutoring and language-course businesses connect Google Ads, lead qualification, and follow-up, so more of the people who enquire end up booking a trial.',
-      '[ABOUT: one or two sentences on your background, to confirm]',
-    ],
     photoSlots: ['[PHOTO: Radhi at work]', '[PHOTO: workshop or talk, optional]'],
-    doing: ['Google Ads and Meta Ads for education businesses', 'Lead qualification before the CS conversation', 'WhatsApp follow-up through to the trial booking'],
-    toolsLabel: 'Tools',
-    tools: ['Google Ads', 'Meta Ads', 'Google Tag Manager', 'Google Analytics 4', 'WhatsApp'],
-    link: 'Read my full story',
   },
   leadFlow: {
     eyebrow: 'THE LEAD FLOW',
@@ -53,34 +45,17 @@ const englishHomeCopy = {
     title: 'Evidence, with the baseline stated',
     intro: 'Early-stage work, shared with small samples and the outside factors that affected it.',
     cardLabel: 'FEATURED CASE STUDY',
-    resultsLabel: 'Early results',
-    resultsCaption: 'Healthcare SaaS pilot, client name withheld. Early stage, small sample.',
-    results: [
-      { value: '[X]', label: '[qualified leads in 3 months, number to confirm]' },
-      { value: '[Y%]', label: '[leads passing qualification, number to confirm]' },
-      { value: '[Z]', label: '[cost per qualified lead, before and after]' },
-    ],
-    link: 'Read the full case study',
-    all: 'All case studies',
     logos: { label: 'Worked with', slots: ['[CLIENT LOGO]', '[CLIENT LOGO]', '[CLIENT LOGO]', '[CLIENT LOGO]'], note: 'Add logos only with the client’s permission.' },
     testimonial: { label: 'What clients say', quote: '[TESTIMONIAL: one or two real sentences, with the client’s permission]', who: '[NAME, ROLE, BUSINESS]' },
   },
   how: {
     eyebrow: 'HOW I WORK',
     title: 'One change at a time, measured to the trial booking',
-    steps: [
-      { title: 'Map the lead flow', body: 'We follow one lead from the first click to the trial booking and mark where people drop off.' },
-      { title: 'Fix the weakest step', body: 'It might be the ad, the offer, the first reply, or qualification. We start with the biggest leak.' },
-      { title: 'Change one thing, then check', body: 'One change at a time, so we can see what worked and what did not.' },
-      { title: 'Measure to trial booking', body: 'Results are judged by qualified trial bookings, not by cost per enquiry alone.' },
-    ],
-    link: 'Read the full method',
   },
   insights: {
     eyebrow: 'INSIGHTS',
     title: 'Notes on lead quality for education businesses',
-    all: 'All notes',
-    read: 'Read note',
+    minRead: 'min read',
   },
   contact: {
     eyebrow: 'CONTACT',
@@ -137,15 +112,7 @@ const indonesianHomeCopy: HomeCopy = {
   about: {
     eyebrow: 'TENTANG',
     title: 'Halo, saya Radhi.',
-    body: [
-      'Saya membantu bisnis bimbel dan kursus bahasa menghubungkan Google Ads, kualifikasi lead, dan follow-up, supaya lebih banyak calon murid yang bertanya akhirnya booking trial.',
-      '[TENTANG: satu atau dua kalimat tentang latar belakang Anda, perlu dikonfirmasi]',
-    ],
     photoSlots: ['[FOTO: Radhi saat bekerja]', '[FOTO: workshop atau talk, opsional]'],
-    doing: ['Google Ads dan Meta Ads untuk bisnis edukasi', 'Kualifikasi lead sebelum percakapan dengan CS', 'Follow-up WhatsApp sampai booking trial'],
-    toolsLabel: 'Tools',
-    tools: ['Google Ads', 'Meta Ads', 'Google Tag Manager', 'Google Analytics 4', 'WhatsApp'],
-    link: 'Baca cerita lengkap saya',
   },
   leadFlow: {
     eyebrow: 'ALUR LEAD',
@@ -164,34 +131,17 @@ const indonesianHomeCopy: HomeCopy = {
     title: 'Bukti, dengan baseline yang jelas',
     intro: 'Pekerjaan tahap awal, dibagikan dengan sampel kecil dan faktor luar yang memengaruhinya.',
     cardLabel: 'STUDI KASUS PILIHAN',
-    resultsLabel: 'Hasil awal',
-    resultsCaption: 'Pilot SaaS kesehatan, nama klien dirahasiakan. Tahap awal, sampel kecil.',
-    results: [
-      { value: '[X]', label: '[lead berkualitas dalam 3 bulan, angka perlu dikonfirmasi]' },
-      { value: '[Y%]', label: '[lead yang lolos kualifikasi, angka perlu dikonfirmasi]' },
-      { value: '[Z]', label: '[biaya per lead berkualitas, sebelum dan sesudah]' },
-    ],
-    link: 'Baca studi kasus lengkap',
-    all: 'Semua studi kasus',
     logos: { label: 'Pernah bekerja dengan', slots: ['[LOGO KLIEN]', '[LOGO KLIEN]', '[LOGO KLIEN]', '[LOGO KLIEN]'], note: 'Tambahkan logo hanya dengan izin klien.' },
     testimonial: { label: 'Kata klien', quote: '[TESTIMONI: satu atau dua kalimat asli, dengan izin klien]', who: '[NAMA, JABATAN, BISNIS]' },
   },
   how: {
     eyebrow: 'CARA KERJA SAYA',
     title: 'Satu perubahan per waktu, diukur sampai booking trial',
-    steps: [
-      { title: 'Petakan alur lead', body: 'Kita ikuti satu lead dari klik pertama sampai booking trial, lalu tandai di mana orang berhenti.' },
-      { title: 'Perbaiki bagian terlemah', body: 'Bisa iklannya, penawarannya, balasan pertama, atau kualifikasinya. Kita mulai dari kebocoran terbesar.' },
-      { title: 'Ubah satu hal, lalu cek', body: 'Satu perubahan per waktu, agar terlihat apa yang berhasil dan apa yang tidak.' },
-      { title: 'Ukur sampai booking trial', body: 'Hasil dinilai dari booking trial berkualitas, bukan hanya biaya per enquiry.' },
-    ],
-    link: 'Baca metode lengkap',
   },
   insights: {
     eyebrow: 'WAWASAN',
     title: 'Catatan tentang kualitas lead untuk bisnis edukasi',
-    all: 'Semua catatan',
-    read: 'Baca catatan',
+    minRead: 'menit baca',
   },
   contact: {
     eyebrow: 'KONTAK',

@@ -32,7 +32,7 @@ const links = [
 
 <header class='site-header'>
   <div class='header-inner'>
-  <a class='brand' href={homeUrl} aria-label={`Radhi Arrazzaaq, ${en ? 'home' : 'beranda'}`}>
+  <a class='brand' href={isHome ? '#hero' : homeUrl} aria-label={`Radhi Arrazzaaq, ${en ? 'home' : 'beranda'}`}>
     Radhi.
   </a>
   <button class='menu-toggle' type='button' aria-expanded='false' aria-controls='site-nav'>

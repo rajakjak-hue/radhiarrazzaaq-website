@@ -1,0 +1,7 @@
+---
+import { markHtmlPlaceholders } from '../data/placeholders';
+
+const html = markHtmlPlaceholders(await Astro.slots.render('default'));
+---
+
+<Fragment set:html={html} />
