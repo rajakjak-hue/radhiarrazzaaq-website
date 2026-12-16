@@ -21,7 +21,6 @@ const englishBlogCopy = {
     ctaPrompt: 'Not sure where your leads are getting lost?',
     ctaSupporting: "Let's look at the path from the first click to the trial booking.",
     ctaButton: 'Discuss Your Lead Flow',
-    ctaMessage: 'Hi Radhi! I run an education business and would like to discuss where leads may be getting lost in our current flow.',
   },
 };
 
@@ -50,7 +49,6 @@ const indonesianBlogCopy: BlogCopy = {
     ctaPrompt: 'Belum tahu di bagian mana lead Anda hilang?',
     ctaSupporting: 'Mari lihat alurnya dari klik pertama hingga booking trial.',
     ctaButton: 'Bahas Alur Lead Bisnis Anda',
-    ctaMessage: 'Halo Radhi! Saya menjalankan bisnis edukasi dan ingin membahas di bagian mana lead mungkin hilang dari alur kami saat ini.',
   },
 };
 

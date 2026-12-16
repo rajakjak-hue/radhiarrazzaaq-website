@@ -12,7 +12,16 @@ const homeUrl = locale === 'en' ? '/' : '/id/';
 const prefix = locale === 'en' ? '' : '/id';
 const currentPath = Astro.url.pathname.replace(/\/+$/, '');
 const isBlogIndex = currentPath === `${prefix}/blog` || currentPath.startsWith(`${prefix}/blog/`);
-const isWork = currentPath === `${prefix}/work`;
+const isWork = currentPath === `${prefix}/work` || currentPath.startsWith(`${prefix}/work/`);
+const isAbout = currentPath === `${prefix}/about`;
+const isHome = currentPath === prefix;
+// Source label carried to the enquiry flow as ?from= so Radhi can see which page sent the visitor.
+const segments = currentPath.slice(prefix.length).split('/').filter(Boolean);
+const source = segments.length === 0 ? 'home'
+  : segments[0] === 'blog' && segments[1] ? `blog-${segments[1]}`
+  : segments[0] === 'work' && segments[1] ? `case-study-${segments[1]}`
+  : segments.join('-');
+const contactHref = `${homeUrl}?from=${source}#enquiry-open`;
 ---
 
 <header class='site-header'>
@@ -21,6 +30,7 @@ const isWork = currentPath === `${prefix}/work`;
     Radhi.
   </a>
   <nav class='site-links' aria-label={locale === 'en' ? 'Explore' : 'Jelajahi'}>
+    <a href={homeUrl} aria-current={isHome ? 'page' : undefined}>{locale === 'en' ? 'Home' : 'Beranda'}</a>
     {siteAvailability.caseStudies ? (
       <a href={`${prefix}/work/`} aria-current={isWork ? 'page' : undefined}>{locale === 'en' ? 'Case Studies' : 'Studi Kasus'}</a>
     ) : (
@@ -31,7 +41,8 @@ const isWork = currentPath === `${prefix}/work`;
     ) : (
       <span class='site-link-disabled' aria-disabled='true'>Blog</span>
     )}
-    <a href={`${homeUrl}#enquiry-open`} aria-haspopup={enquiryTrigger ? 'dialog' : undefined} data-enquiry-trigger={enquiryTrigger || undefined}>{locale === 'en' ? 'Contact' : 'Kontak'}</a>
+    <a href={`${prefix}/about/`} aria-current={isAbout ? 'page' : undefined}>{locale === 'en' ? 'About' : 'Tentang'}</a>
+    <a href={contactHref} aria-haspopup={enquiryTrigger ? 'dialog' : undefined} data-enquiry-trigger={enquiryTrigger || undefined}>{locale === 'en' ? 'Contact' : 'Kontak'}</a>
   </nav>
   <nav class="language-switcher" data-locale={locale} aria-label={locale === 'en' ? 'Language' : 'Bahasa'}>
     <span class='language-indicator' aria-hidden='true'></span>
@@ -80,7 +91,7 @@ const isWork = currentPath === `${prefix}/work`;
   .header-inner::after{content:'';position:absolute;bottom:0;left:clamp(18px,4vw,56px);right:clamp(18px,4vw,56px);height:1px;background:var(--line)}
   .brand{display:inline-flex;align-items:center;min-height:44px;justify-self:start;color:var(--ink);font:700 16px/1.2 var(--font-body);letter-spacing:.01em;text-decoration:none}
   .brand:hover{color:var(--blue)}
-  .site-links{display:flex;align-items:center;justify-content:center;gap:clamp(14px,3vw,28px)}
+  .site-links{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 clamp(14px,2.4vw,28px)}
   .site-links a,.site-link-disabled{display:inline-flex;align-items:center;min-height:44px;color:var(--blue);font:700 18px/1.2 var(--font-body);text-decoration:none;white-space:nowrap}
   .site-link-disabled{color:var(--muted);opacity:.46;cursor:not-allowed;user-select:none}
   .site-links a:hover,.site-links a[aria-current='page']{text-decoration:underline;text-underline-offset:4px}
@@ -94,5 +105,5 @@ const isWork = currentPath === `${prefix}/work`;
   a.language-option:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
   @media(prefers-reduced-motion:no-preference){a.language-option{transition:background-color .18s ease}}
   @media(max-width:760px){.header-inner{grid-template-columns:minmax(0,1fr) auto;gap:0 12px}.site-links{grid-column:1 / -1;grid-row:2}.language-switcher{grid-column:2;grid-row:1}}
-  @media(max-width:380px){.site-links{gap:12px}.site-links a{font-size:16px}}
+  @media(max-width:560px){.site-links{gap:0 14px}.site-links a,.site-link-disabled{font-size:16px}}
 </style>

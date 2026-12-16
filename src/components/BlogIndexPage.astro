@@ -37,7 +37,7 @@ const formatDate = (date: Date) => new Intl.DateTimeFormat(dateLocale, {
             <div class="note-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</div>
             <div class="note-copy">
               <p class="note-meta">
-                <span>{entry.data.topic}</span>
+                <span>{entry.data.topic}{entry.data.draft && <> · [DRAFT]</>}</span>
                 <time datetime={entry.data.publishDate.toISOString().slice(0, 10)}>{formatDate(entry.data.publishDate)}</time>
               </p>
               <h2><a href={`${articlePrefix}${entry.data.slug}/`}>{entry.data.title}</a></h2>

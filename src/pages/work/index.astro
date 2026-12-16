@@ -1,12 +1,13 @@
 ---
 import { getCollection } from 'astro:content';
 import { siteAvailability } from '../../../siteAvailability.mjs';
+import { isVisible } from '../../data/contentVisibility';
 import CaseStudyIndexPage from '../../components/CaseStudyIndexPage.astro';
 import { caseStudyCopy } from '../../data/caseStudyCopy';
 
 if (!siteAvailability.caseStudies) return Astro.redirect('/');
 
-const entries = (await getCollection('caseStudies', ({ data }) => data.lang === 'en' && !data.draft))
+const entries = (await getCollection('caseStudies', ({ data }) => data.lang === 'en' && isVisible(data)))
   .sort((a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf());
 ---
 

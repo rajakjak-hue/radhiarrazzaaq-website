@@ -26,7 +26,7 @@ const prefix = locale === 'en' ? '/work/' : '/id/work/';
       <ul class="cases">
         {entries.map((entry) => (
           <li>
-            <p class="meta">{entry.data.industry}</p>
+            <p class="meta">{entry.data.industry}{entry.data.draft && <span class="draft"> · [DRAFT]</span>}</p>
             <h2><a href={`${prefix}${entry.data.slug}/`}>{entry.data.title}</a></h2>
             <p>{entry.data.summary}</p>
             <a class="read-link" href={`${prefix}${entry.data.slug}/`}>{copy.index.readCase}<span aria-hidden="true"> →</span></a>
@@ -51,6 +51,7 @@ const prefix = locale === 'en' ? '/work/' : '/id/work/';
   h2 a:hover{color:var(--blue)}
   .cases p:not(.meta){margin:0;color:var(--muted);font-size:19px;line-height:1.6}
   .read-link{display:inline-block;margin-top:18px;color:var(--blue);font-size:17px;font-weight:700;text-underline-offset:5px}
+  .draft{color:var(--ink);background:var(--accent);padding:0 6px}
   .empty{color:var(--muted);font-size:20px}
   @media (max-width:700px){.case-index{width:min(100% - 28px,1180px)}}
 </style>

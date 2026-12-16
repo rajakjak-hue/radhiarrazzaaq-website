@@ -1,5 +1,6 @@
 ---
 import InteriorHeader from '../components/InteriorHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
 import { createSiteSchema, type SeoMeta } from '../data/siteSeo';
 
 interface Props {
@@ -28,6 +29,7 @@ const structuredData = createSiteSchema(siteUrl, canonicalUrl, locale, meta);
     <title>{meta.title}</title>
     <meta name='description' content={meta.description} />
     <meta name='author' content='Radhi Arrazzaaq' />
+    {meta.noindex && <meta name='robots' content='noindex, nofollow' />}
     <meta name='theme-color' content='#f7f5ee' />
     <link rel='preconnect' href='https://fonts.googleapis.com' />
     <link rel='preconnect' href='https://fonts.gstatic.com' crossorigin />
@@ -69,6 +71,7 @@ const structuredData = createSiteSchema(siteUrl, canonicalUrl, locale, meta);
     <a class='skip-link' href='#main'>{meta.skipLink}</a>
     <InteriorHeader locale={locale} alternateUrl={alternateUrl} enquiryTrigger={['/', '/id/'].includes(Astro.url.pathname)} />
     <slot />
+    <SiteFooter locale={locale} alternateUrl={alternateUrl} />
   </body>
 </html>
 <style is:global>

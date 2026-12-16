@@ -1,0 +1,7 @@
+---
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import AboutPage from '../components/AboutPage.astro';
+import { aboutCopy } from '../data/aboutCopy';
+---
+
+<AboutPage locale='en' copy={aboutCopy.en} alternateUrl={getRelativeLocaleUrl('id', 'about')} />

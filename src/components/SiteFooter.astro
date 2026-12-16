@@ -1,0 +1,48 @@
+---
+interface Props {
+  locale: 'en' | 'id';
+  alternateUrl: string;
+}
+
+const { locale, alternateUrl } = Astro.props;
+const en = locale === 'en';
+const prefix = en ? '' : '/id';
+---
+
+<footer class='site-footer'>
+  <div class='footer-inner'>
+    <p class='footer-line'>
+      <a class='footer-brand' href={`${prefix}/`}>Radhi.</a>
+      <span>{en ? 'Google Ads and lead flow for education businesses.' : 'Google Ads dan alur lead untuk bisnis edukasi.'}</span>
+    </p>
+    <nav class='footer-links' aria-label={en ? 'More' : 'Lainnya'}>
+      <a href={`${prefix}/how-i-work/`}>{en ? 'How I Work' : 'Cara Kerja Saya'}</a>
+      <a href='https://www.instagram.com/radhiarrazzaaq/' target='_blank' rel='noopener noreferrer'>Instagram</a>
+      <a href='https://www.youtube.com/@radhiarrazzaaq' target='_blank' rel='noopener noreferrer'>YouTube</a>
+      <a href='mailto:rajakjak@gmail.com'>Email</a>
+    </nav>
+    <p class='footer-meta'>
+      <span>&copy; {new Date().getFullYear()} Radhi Arrazzaaq</span>
+      <span class='footer-lang' aria-label={en ? 'Language' : 'Bahasa'}>
+        {en ? (
+          <><span aria-current='page'>EN</span> / <a href={alternateUrl} lang='id' hreflang='id' aria-label='Bahasa Indonesia'>ID</a></>
+        ) : (
+          <><a href={alternateUrl} lang='en' hreflang='en' aria-label='English'>EN</a> / <span aria-current='page'>ID</span></>
+        )}
+      </span>
+    </p>
+  </div>
+</footer>
+
+<style>
+  .site-footer{margin-top:clamp(56px,8vw,112px);border-top:1px solid var(--line);background:var(--paper)}
+  .footer-inner{width:min(1180px,100%);margin:0 auto;padding:36px clamp(18px,4vw,56px) 44px;display:grid;gap:20px}
+  .footer-line{margin:0;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;color:var(--muted);font-size:17px;line-height:1.5}
+  .footer-brand{color:var(--ink);font-weight:700;text-decoration:none}
+  .footer-links{display:flex;flex-wrap:wrap;gap:0 24px}
+  .footer-links a,.footer-lang a{display:inline-flex;align-items:center;min-height:44px;color:var(--blue);font-size:17px;font-weight:600;text-underline-offset:5px}
+  .footer-meta{margin:0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;align-items:center;color:var(--muted);font-size:15px}
+  .footer-lang{display:inline-flex;gap:8px;align-items:center;font-weight:600}
+  .footer-lang [aria-current='page']{color:var(--ink)}
+  .footer-links a:hover,.footer-lang a:hover{color:var(--blue-deep)}
+</style>

@@ -14,6 +14,11 @@ export default defineConfig({
       return true;
     },
   })],
+  // The old /portfolio pages are folded into the case study.
+  redirects: {
+    '/portfolio': '/work/healthcare-saas/',
+    '/id/portfolio': '/id/work/healthcare-saas-id/',
+  },
   i18n: {
     locales: ['en', 'id'],
     defaultLocale: 'en',

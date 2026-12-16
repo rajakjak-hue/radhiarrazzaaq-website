@@ -1,12 +1,13 @@
 ---
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import { siteAvailability } from '../../../siteAvailability.mjs';
+import { isVisible } from '../../data/contentVisibility';
 import CaseStudyPage from '../../components/CaseStudyPage.astro';
 import { caseStudyCopy } from '../../data/caseStudyCopy';
 
 export async function getStaticPaths() {
   if (!siteAvailability.caseStudies) return [];
-  const entries = await getCollection('caseStudies', ({ data }) => !data.draft);
+  const entries = await getCollection('caseStudies', ({ data }) => isVisible(data));
 
   return entries.filter((entry) => entry.data.lang === 'en').map((entry) => {
     const translation = entries.find((candidate) =>

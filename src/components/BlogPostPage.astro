@@ -17,7 +17,7 @@ const publishIso = entry.data.publishDate.toISOString();
 const formattedDate = new Intl.DateTimeFormat(dateLocale, {
   day: 'numeric', month: 'long', year: 'numeric',
 }).format(entry.data.publishDate);
-const whatsappUrl = `https://wa.me/6285158012325?text=${encodeURIComponent(copy.article.ctaMessage)}`;
+const ctaUrl = `${locale === 'en' ? '/' : '/id/'}?from=blog-${entry.data.slug}#enquiry-open`;
 const meta = {
   title: entry.data.seoTitle,
   description: entry.data.seoDescription,
@@ -26,11 +26,13 @@ const meta = {
   skipLink: copy.meta.skipLink,
   ogType: 'article' as const,
   publishedTime: publishIso,
+  noindex: entry.data.draft,
 };
 ---
 
 <Layout locale={locale} alternateUrl={alternateUrl} meta={meta}>
   <main id="main" class="article-page">
+    {entry.data.draft && <p class="draft-banner">{locale === 'en' ? '[DRAFT, review before publish] This note is a first draft. Check every line before it goes live.' : '[DRAFT, tinjau sebelum terbit] Catatan ini masih draf awal. Periksa setiap baris sebelum tayang.'}</p>}
     <a class="back-link" href={blogUrl}><span aria-hidden="true">← </span>{copy.article.back}</a>
     <article>
       <header class="article-header">
@@ -47,13 +49,14 @@ const meta = {
         <p class="cta-label">{locale === 'en' ? 'LET\'S TALK' : 'MARI BAHAS'}</p>
         <h2 id="article-cta-title">{copy.article.ctaPrompt}</h2>
         <p>{copy.article.ctaSupporting}</p>
-        <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">{copy.article.ctaButton}<span aria-hidden="true"> ↗</span></a>
+        <a href={ctaUrl}>{copy.article.ctaButton}</a>
       </aside>
     </article>
   </main>
 </Layout>
 
 <style>
+  .draft-banner{margin:0 0 28px;padding:12px 16px;background:var(--accent);color:var(--ink);font-size:16px;font-weight:600;line-height:1.4}
   .article-page{width:min(1180px,calc(100% - 48px));margin:0 auto;padding:52px 0 130px;font-family:var(--font-body)}
   .back-link{display:inline-block;color:var(--blue);font-size:16px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;text-underline-offset:6px}
   .article-header{max-width:920px;margin:clamp(58px,9vw,116px) auto clamp(64px,9vw,112px)}

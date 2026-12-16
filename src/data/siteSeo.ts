@@ -6,6 +6,7 @@ export interface SeoMeta {
   skipLink: string;
   ogType?: 'website' | 'article';
   publishedTime?: string;
+  noindex?: boolean;
 }
 
 export function createSiteSchema(origin: string, url: string, locale: 'en' | 'id', meta: SeoMeta) {
@@ -17,12 +18,14 @@ export function createSiteSchema(origin: string, url: string, locale: 'en' | 'id
   const homeUrl = `${origin}${prefix}/`;
   const isHome = pathname === `${prefix}/`;
   const isBlog = pathname === `${prefix}/blog/`;
+  const isAbout = pathname === `${prefix}/about/`;
   const isArticle = meta.ogType === 'article';
   const pageName = meta.title.replace(/ \| Radhi Arrazzaaq$/, '');
   const graph: Record<string, unknown>[] = [
     {
       '@type': 'Person', '@id': personId, name: 'Radhi Arrazzaaq', url: `${origin}/`,
       sameAs: ['https://www.instagram.com/radhiarrazzaaq/', 'https://www.youtube.com/@radhiarrazzaaq'],
+      jobTitle: 'Google Ads and lead flow specialist',
       knowsAbout: ['Google Ads', 'Meta Ads', 'Lead qualification', 'CS follow-up', 'Trial booking'],
     },
     {
@@ -30,11 +33,12 @@ export function createSiteSchema(origin: string, url: string, locale: 'en' | 'id
       inLanguage: ['en', 'id'], publisher: { '@id': personId },
     },
     {
-      '@type': isBlog ? 'CollectionPage' : 'WebPage', '@id': pageId,
+      '@type': isBlog ? 'CollectionPage' : isAbout ? 'AboutPage' : 'WebPage', '@id': pageId,
       url, name: meta.title, description: meta.description, inLanguage: locale,
       isPartOf: { '@id': websiteId }, author: { '@id': personId },
       ...(isHome ? { about: { '@id': personId } } : { breadcrumb: { '@id': `${url}#breadcrumbs` } }),
       ...(isArticle ? { mainEntity: { '@id': `${url}#article` } } : {}),
+      ...(isAbout ? { mainEntity: { '@id': personId } } : {}),
     },
   ];
   if (!isHome) {

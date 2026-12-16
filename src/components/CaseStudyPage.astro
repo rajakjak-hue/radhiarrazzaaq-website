@@ -32,11 +32,13 @@ const meta = {
   skipLink: copy.meta.skipLink,
   ogType: 'article' as const,
   publishedTime: publishIso,
+  noindex: data.draft,
 };
 ---
 
 <Layout locale={locale} alternateUrl={alternateUrl} meta={meta}>
   <main id="main" class="case-page">
+    {data.draft && <p class="draft-banner">{locale === 'en' ? '[DRAFT, review before publish] Text in [brackets] is a placeholder. Replace it with confirmed facts.' : '[DRAFT, tinjau sebelum terbit] Teks dalam [kurung siku] adalah placeholder. Ganti dengan fakta yang sudah dikonfirmasi.'}</p>}
     <article>
       <header class="band band-hero">
         <div class="wrap">
@@ -121,6 +123,7 @@ const meta = {
 
 <style>
   .case-page{font-family:var(--font-body)}
+  .draft-banner{margin:0;padding:12px clamp(18px,4vw,56px);background:var(--accent);color:var(--ink);font-size:16px;font-weight:600;line-height:1.4;text-align:center}
   /* Same frame as the site header (1180px, clamp padding) so left edges line up. */
   .wrap{width:min(1180px,100%);margin:0 auto;padding-inline:clamp(18px,4vw,56px)}
   /* Full-bleed bands mark the three key moments (intro, outcome, next step) and carry colour to the screen edges on wide monitors. */
