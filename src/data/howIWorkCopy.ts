@@ -51,7 +51,6 @@ const englishHowIWorkCopy = {
     prompt: 'Not sure where your leads are getting lost?',
     supporting: "Let's look at the path from the first click to the trial booking.",
     button: 'Discuss Your Lead Flow',
-    message: 'Hi Radhi! I run an education business and would like to discuss our lead flow.',
   },
 };
 
@@ -109,7 +108,6 @@ const indonesianHowIWorkCopy: HowIWorkCopy = {
     prompt: 'Belum tahu di bagian mana lead Anda hilang?',
     supporting: 'Mari lihat alurnya dari klik pertama hingga booking trial.',
     button: 'Bahas Alur Lead Bisnis Anda',
-    message: 'Halo Radhi! Saya menjalankan bisnis edukasi dan ingin membahas alur lead kami.',
   },
 };
 

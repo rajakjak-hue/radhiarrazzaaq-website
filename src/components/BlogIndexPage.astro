@@ -1,6 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
+import { markPlaceholders } from '../data/placeholders';
 import type { BlogCopy } from '../data/blogCopy';
 
 interface Props {
@@ -20,59 +21,56 @@ const formatDate = (date: Date) => new Intl.DateTimeFormat(dateLocale, {
 
 <Layout locale={locale} alternateUrl={alternateUrl} meta={copy.meta}>
   <main id="main" class="blog-index">
-    <header class="intro">
-      <p class="eyebrow">{copy.index.eyebrow}</p>
-      <h1>{copy.index.title}</h1>
-      <p class="lede">{copy.index.intro}</p>
-      <ul class="topics" aria-label={locale === 'en' ? 'Topics' : 'Topik'}>
-        {copy.index.topics.map((topic) => <li>{topic}</li>)}
-      </ul>
+    <header class="band band-surface intro">
+      <div class="wrap">
+        <p class="eyebrow">{copy.index.eyebrow}</p>
+        <h1>{copy.index.title}</h1>
+        <p class="lede">{copy.index.intro}</p>
+        <ul class="topics" aria-label={locale === 'en' ? 'Topics' : 'Topik'}>
+          {copy.index.topics.map((topic) => <li>{topic}</li>)}
+        </ul>
+      </div>
     </header>
 
-    <section class="notes" aria-labelledby="latest-notes">
-      <p class="section-label" id="latest-notes">{copy.index.featured}</p>
-      <div class="note-list">
-        {entries.map((entry, index) => (
-          <article class="note-card">
-            <div class="note-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</div>
+    <section class="wrap notes" aria-labelledby="latest-notes">
+      <h2 class="eyebrow" id="latest-notes">{copy.index.featured}</h2>
+      <ul class="note-list">
+        {entries.map((entry) => (
+          <li class="note">
+            <p class="note-meta">
+              <span>{entry.data.topic}</span>
+              <time datetime={entry.data.publishDate.toISOString().slice(0, 10)}>{formatDate(entry.data.publishDate)}</time>
+              {entry.data.draft && <mark class="ph">[DRAFT]</mark>}
+            </p>
             <div class="note-copy">
-              <p class="note-meta">
-                <span>{entry.data.topic}{entry.data.draft && <> · [DRAFT]</>}</span>
-                <time datetime={entry.data.publishDate.toISOString().slice(0, 10)}>{formatDate(entry.data.publishDate)}</time>
-              </p>
-              <h2><a href={`${articlePrefix}${entry.data.slug}/`}>{entry.data.title}</a></h2>
+              <h3><a href={`${articlePrefix}${entry.data.slug}/`} set:html={markPlaceholders(entry.data.title)} /></h3>
               <p>{entry.data.summary}</p>
-              <a class="read-link" href={`${articlePrefix}${entry.data.slug}/`}>
-                {copy.index.readArticle}<span aria-hidden="true"> →</span>
-              </a>
+              <span class="read" aria-hidden="true">{copy.index.readArticle}</span>
             </div>
-          </article>
+          </li>
         ))}
-      </div>
+      </ul>
     </section>
   </main>
 </Layout>
 
 <style>
-  .blog-index{width:min(1180px,calc(100% - 48px));margin:0 auto;padding:clamp(82px,11vw,154px) 0 130px;font-family:var(--font-body)}
-  .intro{max-width:900px}
-  .eyebrow,.section-label{margin:0 0 24px;color:var(--blue);font-size:14px;font-weight:700;letter-spacing:.14em}
-  h1{max-width:900px;margin:0;font-family:var(--font-heading);font-size:clamp(64px,8vw,116px);font-weight:700;line-height:.95;letter-spacing:-.05em;text-wrap:balance}
-  .lede{max-width:700px;margin:32px 0 0;color:var(--muted);font-size:clamp(20px,2.2vw,24px);line-height:1.55}
-  .topics{display:flex;flex-wrap:wrap;gap:10px;margin:38px 0 0;padding:0;list-style:none}
-  .topics li{padding:7px 0;border-bottom:1px solid var(--blue);color:var(--blue);font-size:14px;font-weight:600;letter-spacing:.03em}
-  .notes{margin-top:clamp(88px,12vw,160px)}
-  .note-list{border-top:1px solid var(--line)}
-  .note-card{display:grid;grid-template-columns:120px 1fr;gap:clamp(24px,5vw,72px);padding:clamp(38px,6vw,72px) 0;border-bottom:1px solid var(--line)}
-  .note-number{color:var(--accent-strong);font-family:var(--font-heading);font-size:clamp(3rem,6vw,6rem);font-weight:700;line-height:.9;letter-spacing:-.05em}
-  .note-copy{max-width:780px}
-  .note-meta{display:flex;flex-wrap:wrap;gap:10px 22px;margin:0 0 20px;color:var(--blue);font-size:14px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
-  .note-meta time{color:var(--muted)}
-  h2{margin:0;font-family:var(--font-heading);font-size:clamp(40px,4.7vw,74px);font-weight:700;line-height:1;letter-spacing:-.04em;text-wrap:balance}
-  h2 a{text-decoration:none}
-  h2 a:hover{color:var(--blue);text-decoration:underline;text-underline-offset:5px}
-  .note-copy>p:not(.note-meta){max-width:680px;margin:24px 0 0;color:var(--muted);font-size:19px;line-height:1.65}
-  .read-link{display:inline-block;margin-top:28px;color:var(--blue);font-size:16px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;text-underline-offset:6px}
-  .read-link:hover{color:var(--blue-deep)}
-  @media (max-width:700px){.blog-index{width:min(100% - 28px,1180px);padding-top:64px}.note-card{grid-template-columns:1fr}.note-number{font-size:3.5rem}.note-meta{line-height:1.6}h1{font-size:clamp(52px,13vw,72px)}h2{font-size:clamp(36px,9vw,52px)}}
+  .intro{padding-block:clamp(48px,7vw,96px)}
+  h1{max-width:16ch;margin:0 0 var(--s3);font-size:var(--t-h1);line-height:1.05;letter-spacing:-.03em}
+  .topics{display:flex;flex-wrap:wrap;gap:var(--s1);margin:var(--s4) 0 0;padding:0;list-style:none}
+  .topics li{padding:6px 14px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface-raised);color:var(--ink);font-size:1rem;font-weight:600}
+  .notes{padding-block:var(--s6) 0}
+  .notes>.eyebrow{margin-bottom:var(--s3)}
+  .note-list{margin:0;padding:0;list-style:none;border-top:3px solid var(--ink)}
+  .note{position:relative;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:var(--s2) var(--s4);padding:var(--s5) 0;border-bottom:1px solid var(--line)}
+  .note-meta{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin:0;color:var(--muted);font-size:1rem}
+  .note-meta span{color:var(--blue);font-weight:700}
+  .note-copy{max-width:720px}
+  h3{margin:0 0 var(--s2);font-size:clamp(1.75rem,1.3rem + 1.6vw,2.5rem);line-height:1.12;letter-spacing:-.025em}
+  h3 a{text-decoration:none}
+  h3 a::after{content:'';position:absolute;inset:0}
+  .note:hover h3 a{color:var(--blue)}
+  .note-copy p{margin:0 0 var(--s2);color:var(--muted)}
+  .read{color:var(--blue);font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+  @media (max-width:760px){.note{grid-template-columns:1fr;padding:var(--s4) 0}.note-meta{flex-direction:row;flex-wrap:wrap;gap:var(--s1) var(--s2)}}
 </style>

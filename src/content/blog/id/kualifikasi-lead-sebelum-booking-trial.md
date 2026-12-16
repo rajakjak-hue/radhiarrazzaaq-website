@@ -11,8 +11,6 @@ topic: Kualitas Lead
 draft: true
 ---
 
-[DRAFT, tinjau sebelum terbit]
-
 Kelas trial memakan waktu tim Anda. Ada guru yang dijadwalkan, ruang atau tautan video yang disiapkan, dan seseorang yang menindaklanjuti. Kalau orangnya tidak datang, atau memang tidak cocok, waktu itu hilang.
 
 Menyaring lead sebelum trial bukan untuk menolak orang. Tujuannya memastikan trial berguna bagi kedua pihak.

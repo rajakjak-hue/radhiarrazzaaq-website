@@ -11,8 +11,6 @@ topic: Lead-to-Trial Operations
 draft: true
 ---
 
-[DRAFT, review before publish]
-
 Someone sees your ad, taps the button, and sends a message on WhatsApp. At that moment they are interested and probably have a question. They may also have messaged two other providers.
 
 The first reply is your best chance to be the one they talk to.

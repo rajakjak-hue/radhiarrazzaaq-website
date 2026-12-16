@@ -11,8 +11,6 @@ topic: Operasional Lead ke Trial
 draft: true
 ---
 
-[DRAFT, tinjau sebelum terbit]
-
 Seseorang melihat iklan Anda, menekan tombolnya, dan mengirim pesan di WhatsApp. Saat itu mereka tertarik dan kemungkinan punya pertanyaan. Mereka juga mungkin sudah chat dua penyedia lain.
 
 Balasan pertama adalah kesempatan terbaik Anda untuk menjadi yang diajak bicara.

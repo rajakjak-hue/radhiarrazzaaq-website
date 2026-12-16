@@ -11,8 +11,6 @@ topic: Lead Quality
 draft: true
 ---
 
-[DRAFT, review before publish]
-
 A trial class costs your team time. A teacher is scheduled, a room or a video link is ready, and someone follows up. When the person never shows up, or was never a fit, that time is gone.
 
 Qualifying a lead before the trial is not about turning people away. It is about making sure the trial is useful for both sides.
