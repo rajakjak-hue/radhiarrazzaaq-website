@@ -362,9 +362,12 @@ const whatsappUrl = `https://wa.me/6282273612856?text=${encodeURIComponent(copy.
   .responsibility{max-width:70ch;margin:var(--s4) 0 0}
   /* Insights: plain cards, no click-through */
   .insights .display{margin-bottom:var(--s5)}
-  .posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s2);margin:0;padding:0;list-style:none}
-  .posts li{display:flex;flex-direction:column;padding:var(--s3);border:1px solid var(--line);border-radius:var(--radius);background:var(--surface-raised)}
-  .posts h3{margin:0 0 var(--s1);font-size:var(--t-h3);line-height:1.3;letter-spacing:-.02em}
+  .posts{margin:0;padding:0;list-style:none;border-top:1px solid var(--ink)}
+  .posts li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--s1) var(--s5);padding:var(--s4) 0;border-bottom:1px solid var(--line)}
+  .posts .meta{grid-column:1;margin:0}
+  .posts h3{grid-column:1}
+  .post-summary{grid-column:2;grid-row:1 / span 2;align-self:center}
+  .posts h3{margin:0;font-size:var(--t-h3);line-height:1.3;letter-spacing:-.02em}
   .post-summary{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:0;color:var(--muted);font-size:.9375rem}
   /* Contact: near-black band */
   .contact .grid{align-items:start;row-gap:var(--s5)}
@@ -379,11 +382,13 @@ const whatsappUrl = `https://wa.me/6282273612856?text=${encodeURIComponent(copy.
     .hero-photo{grid-column:1 / span 7}
     .about-photos{grid-column:1 / span 8}
     .flow-list{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .posts,.leaks,.clients{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .leaks,.clients{grid-template-columns:repeat(2,minmax(0,1fr))}
   }
   @media (max-width:860px){
     .stat-list{grid-template-columns:1fr;gap:var(--s3)}
-    .posts,.case-body,.leaks,.clients,.quotes{grid-template-columns:1fr}
+    .case-body,.leaks,.clients,.quotes{grid-template-columns:1fr}
+    .posts li{grid-template-columns:1fr}
+    .post-summary{grid-column:1;grid-row:auto}
     .case-body .did{grid-row:auto}
     .timeline li{grid-template-columns:1fr;gap:4px}
     .hero-photo{grid-column:1 / span 8;max-width:380px}
