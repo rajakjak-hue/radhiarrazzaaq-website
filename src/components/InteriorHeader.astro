@@ -2,55 +2,52 @@
 import { siteAvailability } from '../../siteAvailability.mjs';
 
 interface Props {
-  enquiryTrigger?: boolean;
   locale: 'en' | 'id';
   alternateUrl: string;
 }
 
-const { locale, alternateUrl, enquiryTrigger = false } = Astro.props;
-const homeUrl = locale === 'en' ? '/' : '/id/';
-const prefix = locale === 'en' ? '' : '/id';
+const { locale, alternateUrl } = Astro.props;
+const en = locale === 'en';
+const homeUrl = en ? '/' : '/id/';
+const prefix = en ? '' : '/id';
 const currentPath = Astro.url.pathname.replace(/\/+$/, '');
-const isBlogIndex = currentPath === `${prefix}/blog` || currentPath.startsWith(`${prefix}/blog/`);
-const isWork = currentPath === `${prefix}/work` || currentPath.startsWith(`${prefix}/work/`);
-const isAbout = currentPath === `${prefix}/about`;
 const isHome = currentPath === prefix;
-// Source label carried to the enquiry flow as ?from= so Radhi can see which page sent the visitor.
+// On the one-pager the anchors are in-page; elsewhere they point back to the hub.
+const base = isHome ? '' : homeUrl;
+const section = (path: string) => currentPath === `${prefix}/${path}` || currentPath.startsWith(`${prefix}/${path}/`);
+// Source label carried to the contact form as ?from= so Radhi can see which page sent the visitor.
 const segments = currentPath.slice(prefix.length).split('/').filter(Boolean);
 const source = segments.length === 0 ? 'home'
   : segments[0] === 'blog' && segments[1] ? `blog-${segments[1]}`
   : segments[0] === 'work' && segments[1] ? `case-study-${segments[1]}`
   : segments.join('-');
-const contactHref = `${homeUrl}?from=${source}#enquiry-open`;
+const contactHref = isHome ? '#contact' : `${homeUrl}?from=${source}#contact`;
+const links = [
+  { id: 'about', label: en ? 'About' : 'Tentang', current: section('about'), enabled: true },
+  { id: 'work', label: en ? 'Work' : 'Karya', current: section('work'), enabled: siteAvailability.caseStudies },
+  { id: 'how-i-work', label: en ? 'How I Work' : 'Cara Kerja', current: section('how-i-work'), enabled: true },
+  { id: 'insights', label: en ? 'Insights' : 'Wawasan', current: section('blog'), enabled: siteAvailability.blog },
+].filter((link) => link.enabled);
 ---
 
 <header class='site-header'>
   <div class='header-inner'>
-  <a class='brand' href={homeUrl} aria-label={`Radhi Arrazzaaq, ${locale === 'en' ? 'home' : 'beranda'}`}>
+  <a class='brand' href={homeUrl} aria-label={`Radhi Arrazzaaq, ${en ? 'home' : 'beranda'}`}>
     Radhi.
   </a>
   <button class='menu-toggle' type='button' aria-expanded='false' aria-controls='site-nav'>
-    <span class='menu-label' data-open={locale === 'en' ? 'Close' : 'Tutup'} data-closed='Menu'>Menu</span>
+    <span class='menu-label' data-open={en ? 'Close' : 'Tutup'} data-closed='Menu'>Menu</span>
     <span class='menu-icon' aria-hidden='true'><i></i><i></i></span>
   </button>
-  <nav id='site-nav' class='site-links' aria-label={locale === 'en' ? 'Explore' : 'Jelajahi'}>
-    <a href={homeUrl} aria-current={isHome ? 'page' : undefined}>{locale === 'en' ? 'Home' : 'Beranda'}</a>
-    {siteAvailability.caseStudies ? (
-      <a href={`${prefix}/work/`} aria-current={isWork ? 'page' : undefined}>{locale === 'en' ? 'Case Studies' : 'Studi Kasus'}</a>
-    ) : (
-      <span class='site-link-disabled' aria-disabled='true'>{locale === 'en' ? 'Case Studies' : 'Studi Kasus'}</span>
-    )}
-    {siteAvailability.blog ? (
-      <a href={`${prefix}/blog/`} aria-current={isBlogIndex ? 'page' : undefined}>Blog</a>
-    ) : (
-      <span class='site-link-disabled' aria-disabled='true'>Blog</span>
-    )}
-    <a href={`${prefix}/about/`} aria-current={isAbout ? 'page' : undefined}>{locale === 'en' ? 'About' : 'Tentang'}</a>
-    <a class='nav-cta' href={contactHref} aria-haspopup={enquiryTrigger ? 'dialog' : undefined} data-enquiry-trigger={enquiryTrigger || undefined}>{locale === 'en' ? 'Contact' : 'Kontak'}</a>
+  <nav id='site-nav' class='site-links' aria-label={en ? 'Explore' : 'Jelajahi'}>
+    {links.map((link) => (
+      <a href={`${base}#${link.id}`} data-section={link.id} aria-current={link.current ? 'page' : undefined}>{link.label}</a>
+    ))}
+    <a class='nav-cta' href={contactHref}>{en ? 'Discuss Your Lead Flow' : 'Bahas Alur Lead Bisnis Anda'}</a>
   </nav>
-  <nav class="language-switcher" data-locale={locale} aria-label={locale === 'en' ? 'Language' : 'Bahasa'}>
+  <nav class="language-switcher" data-locale={locale} aria-label={en ? 'Language' : 'Bahasa'}>
     <span class='language-indicator' aria-hidden='true'></span>
-    {locale === 'en' ? (
+    {en ? (
       <>
         <span class='language-option' aria-current="page">EN</span>
         <a class='language-option' href={alternateUrl} lang="id" hreflang="id" aria-label='Indonesian'>ID</a>
@@ -81,6 +78,21 @@ const contactHref = `${homeUrl}?from=${source}#enquiry-open`;
     });
     siteNav.addEventListener('click', (event) => { if ((event.target as HTMLElement).closest('a')) setOpen(false); });
   }
+
+  // Active-section highlight on the one-pager.
+  const anchors = [...document.querySelectorAll<HTMLAnchorElement>('#site-nav a[data-section]')].filter((a) => a.getAttribute('href')?.startsWith('#'));
+  const targets = [...document.querySelectorAll<HTMLElement>('main > section[id]')];
+  if (anchors.length && targets.length && 'IntersectionObserver' in window) {
+    const setActive = (id: string | null) => anchors.forEach((a) => {
+      if (id !== null && a.dataset.section === id) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    });
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => { if (entry.isIntersecting) setActive(entry.target.id); });
+    }, { rootMargin: '-25% 0px -65% 0px' });
+    targets.forEach((el) => observer.observe(el));
+    window.addEventListener('scroll', () => { if (window.scrollY < 200) setActive(null); }, { passive: true });
+  }
+
   document.querySelectorAll<HTMLElement>('.language-switcher').forEach((switcher) => {
     const link = switcher.querySelector<HTMLAnchorElement>('a.language-option');
     const indicator = switcher.querySelector<HTMLElement>('.language-indicator');
@@ -110,20 +122,20 @@ const contactHref = `${homeUrl}?from=${source}#enquiry-open`;
   .brand{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);font:600 1.5rem/1 var(--font-heading);letter-spacing:-.02em;text-decoration:none}
   .brand:hover{color:var(--blue)}
   .menu-toggle{display:none}
-  .site-links{display:flex;align-items:center;justify-content:flex-end;gap:0 var(--s3)}
+  .site-links{display:flex;align-items:center;justify-content:flex-end;gap:0 var(--s4)}
   .site-links a,.site-link-disabled{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);font:600 1.0625rem/1.2 var(--font-body);text-decoration:none;white-space:nowrap}
   .site-link-disabled{color:var(--muted);opacity:.6;cursor:not-allowed}
   .site-links a:not(.nav-cta):hover{color:var(--blue)}
-  .site-links a[aria-current='page']:not(.nav-cta){text-decoration:underline;text-decoration-color:var(--accent-strong);text-decoration-thickness:3px;text-underline-offset:8px}
-  .site-links a.nav-cta{padding:0 var(--s2);border:2px solid var(--blue-deep);border-radius:var(--radius);color:var(--blue-deep)}
-  .site-links a.nav-cta:hover{background:var(--blue-deep);color:#fff}
+  .site-links a[aria-current]:not(.nav-cta){text-decoration:underline;text-decoration-color:var(--accent-strong);text-decoration-thickness:3px;text-underline-offset:8px}
+  .site-links a.nav-cta{padding:0 var(--s3);border:2px solid var(--blue-deep);border-radius:var(--radius);background:var(--blue-deep);color:#fff}
+  .site-links a.nav-cta:hover{background:var(--surface-raised);color:var(--blue-deep)}
   .language-switcher{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:88px;padding:3px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);font:700 .875rem/1.2 var(--font-body);letter-spacing:.06em;isolation:isolate}
   .language-indicator{position:absolute;z-index:-1;top:3px;bottom:3px;left:3px;width:calc((100% - 6px)/2);border-radius:5px;background:var(--accent);pointer-events:none}
   .language-switcher[data-locale='id'] .language-indicator{transform:translateX(100%)}
   .language-option{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border-radius:5px;text-decoration:none;color:var(--blue)}
   .language-option[aria-current='page']{color:var(--ink)}
   a.language-option:hover{background:var(--surface-raised)}
-  @media(max-width:860px){
+  @media(max-width:1080px){
     .header-inner{grid-template-columns:minmax(0,1fr) auto auto;gap:var(--s1) var(--s2)}
     .menu-toggle{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 var(--s2);border:2px solid var(--blue-deep);border-radius:var(--radius);background:transparent;color:var(--blue-deep);font:700 1rem/1 var(--font-body)}
     .menu-icon{display:grid;gap:5px;width:18px}
@@ -134,5 +146,5 @@ const contactHref = `${homeUrl}?from=${source}#enquiry-open`;
     :global(.js) .site-links{display:none}
     :global(.js) .site-links[data-open]{display:flex}
   }
-  @media(max-width:860px) and (prefers-reduced-motion:no-preference){.site-links[data-open]{animation:nav-in .18s ease-out}@keyframes nav-in{from{opacity:0;transform:translateY(-6px)}}}
+  @media(max-width:1080px) and (prefers-reduced-motion:no-preference){.site-links[data-open]{animation:nav-in .18s ease-out}@keyframes nav-in{from{opacity:0;transform:translateY(-6px)}}}
 </style>

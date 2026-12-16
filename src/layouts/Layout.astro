@@ -34,7 +34,7 @@ const structuredData = createSiteSchema(siteUrl, canonicalUrl, locale, meta);
     <meta name='theme-color' content='#f7f5ee' />
     <link rel='preconnect' href='https://fonts.googleapis.com' />
     <link rel='preconnect' href='https://fonts.gstatic.com' crossorigin />
-    <link href='https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Source+Sans+3:wght@400;500;600;700&display=swap' rel='stylesheet' />
+    <link href='https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap' rel='stylesheet' />
     <link rel='canonical' href={canonicalUrl} />
     <link rel='alternate' hreflang={locale} href={canonicalUrl} />
     <link rel='alternate' hreflang={alternateLocale} href={alternateHref} />
@@ -70,17 +70,17 @@ const structuredData = createSiteSchema(siteUrl, canonicalUrl, locale, meta);
   <body>
     <noscript><iframe src='https://www.googletagmanager.com/ns.html?id=GTM-NGTCKF93' height='0' width='0' style='display:none;visibility:hidden'></iframe></noscript>
     <a class='skip-link' href='#main'>{meta.skipLink}</a>
-    <InteriorHeader locale={locale} alternateUrl={alternateUrl} enquiryTrigger={['/', '/id/'].includes(Astro.url.pathname)} />
+    <InteriorHeader locale={locale} alternateUrl={alternateUrl} />
     <slot />
     <SiteFooter locale={locale} alternateUrl={alternateUrl} />
   </body>
 </html>
 <style is:global>
-  /* Design system. Display face Fraunces (a warm editorial serif, fits a calm, human consultant voice); body Source Sans 3 (readable at long lengths).
+  /* Design system. One family, Bricolage Grotesque (variable, optical sizes): warm, a little characterful at display size, plain and readable at body size.
      Palette: paper + surface neutrals, one blue for ink-on-action, one yellow accent used sparingly. 8px spacing scale, one radius. */
   :root{
     color-scheme:light;
-    --font-body:'Source Sans 3',Arial,sans-serif;--font-heading:'Fraunces',Georgia,'Times New Roman',serif;
+    --font-body:'Bricolage Grotesque',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;--font-heading:var(--font-body);
     --paper:#f7f5ee;--surface:#eeece4;--surface-raised:#fffefa;--ink:#192126;--muted:#4f5a5f;
     --accent:#f0d65e;--accent-strong:#7a6614;--blue:#245b78;--blue-deep:#19445d;--line:#cfd5d3;
     --s1:8px;--s2:16px;--s3:24px;--s4:32px;--s5:48px;--s6:64px;--s7:96px;--s8:128px;
@@ -92,10 +92,12 @@ const structuredData = createSiteSchema(siteUrl, canonicalUrl, locale, meta);
     color:var(--ink);background:var(--paper);font-family:var(--font-body)
   }
   *{box-sizing:border-box}
+  html{scroll-padding-top:calc(var(--site-header-height) + 16px)}
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
   html,body{margin:0;width:100%;min-height:100%;overflow-x:clip}
   body{font-size:var(--t-body);line-height:1.6;-webkit-font-smoothing:antialiased}
   body,input,textarea,button{font-family:var(--font-body)}
-  h1,h2,h3,h4{font-family:var(--font-heading);font-weight:600;font-style:normal;letter-spacing:-.02em;text-wrap:balance;overflow-wrap:anywhere}
+  h1,h2,h3,h4{font-family:var(--font-heading);font-weight:700;font-style:normal;letter-spacing:-.025em;text-wrap:balance;overflow-wrap:anywhere}
   a{color:inherit}
   img{max-width:100%}
   a,button,summary,label[for]{cursor:pointer}

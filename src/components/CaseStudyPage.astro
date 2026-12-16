@@ -16,7 +16,7 @@ const { data } = entry;
 const labels = copy.article;
 const indexUrl = locale === 'en' ? '/work/' : '/id/work/';
 const homeUrl = locale === 'en' ? '/' : '/id/';
-const ctaUrl = `${homeUrl}?from=case-study-${data.slug}#enquiry-open`;
+const ctaUrl = `${homeUrl}?from=case-study-${data.slug}#contact`;
 const body = markHtmlPlaceholders(await Astro.slots.render('default'));
 const publishIso = data.publishDate.toISOString();
 const formattedDate = new Intl.DateTimeFormat(locale === 'en' ? 'en-US' : 'id-ID', {

@@ -9,7 +9,7 @@ interface Props {
 }
 
 const { locale, copy, alternateUrl } = Astro.props;
-const ctaUrl = `${locale === 'en' ? '/' : '/id/'}?from=how-i-work#enquiry-open`;
+const ctaUrl = `${locale === 'en' ? '/' : '/id/'}?from=how-i-work#contact`;
 ---
 
 <Layout locale={locale} alternateUrl={alternateUrl} meta={copy.meta}>

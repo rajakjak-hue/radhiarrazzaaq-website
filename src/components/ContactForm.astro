@@ -1,0 +1,153 @@
+---
+import type { HomeCopy } from '../data/homeCopy';
+import { markPlaceholders } from '../data/placeholders';
+
+interface Props {
+  copy: HomeCopy['contact'];
+}
+
+const { copy } = Astro.props;
+const f = copy.form;
+---
+
+{/* TODO: wire delivery + Turnstile later; owner decides. UI only for now: no endpoint, no email service, no secrets. */}
+<div class='contact-form' data-contact-form>
+  <form id='contact-form' novalidate>
+    <fieldset class='interest'>
+      <legend>{f.interestLegend}</legend>
+      <div class='chips'>
+        {f.interests.map((interest, index) => (
+          <label class='chip'>
+            <input type='radio' name='interest' value={interest} checked={index === 2} />
+            <span>{interest}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+
+    <div class='fields'>
+      <div class='field'>
+        <label for='cf-name'>{f.name} <span class='req'>*</span></label>
+        <input id='cf-name' name='name' type='text' autocomplete='name' required aria-required='true' />
+        <p class='error' data-error-for='cf-name' hidden></p>
+      </div>
+      <div class='field'>
+        <label for='cf-email'>{f.email} <span class='req'>*</span></label>
+        <input id='cf-email' name='email' type='email' autocomplete='email' inputmode='email' required aria-required='true' />
+        <p class='error' data-error-for='cf-email' hidden></p>
+      </div>
+      <div class='field'>
+        <label for='cf-whatsapp'>{f.whatsapp}</label>
+        <input id='cf-whatsapp' name='whatsapp' type='tel' autocomplete='tel' inputmode='tel' />
+      </div>
+      <div class='field'>
+        <label for='cf-business'>{f.business}</label>
+        <input id='cf-business' name='business' type='text' autocomplete='organization' />
+      </div>
+      <div class='field wide'>
+        <label for='cf-message'>{f.message} <span class='req'>*</span></label>
+        <textarea id='cf-message' name='message' rows='5' required aria-required='true'></textarea>
+        <p class='error' data-error-for='cf-message' hidden></p>
+      </div>
+    </div>
+
+    <input type='hidden' name='from' value='home' data-source />
+    <div class='trap' aria-hidden='true'>
+      <label for='cf-website'>{f.honeypotLabel}</label>
+      <input id='cf-website' name='website' type='text' tabindex='-1' autocomplete='off' />
+    </div>
+
+    <button class='btn submit' type='submit'>{f.submit}</button>
+    <p class='todo' set:html={markPlaceholders(f.todo)} />
+  </form>
+
+  <div class='success' role='status' tabindex='-1' hidden>
+    <h3>{f.successTitle}</h3>
+    <p>{f.successBody}</p>
+    <button class='btn secondary' type='button' data-reset>{f.reset}</button>
+  </div>
+</div>
+
+<script define:vars={{ required: f.required }}>
+  const root = document.querySelector('[data-contact-form]');
+  if (root) {
+    const form = root.querySelector('form');
+    const success = root.querySelector('.success');
+    const source = form.querySelector('[data-source]');
+    const raw = new URLSearchParams(window.location.search).get('from') || '';
+    source.value = /^[a-z0-9-]{1,80}$/.test(raw) ? raw : 'home';
+
+    const messages = (field) => field.type === 'email' && field.value && field.validity.typeMismatch ? 'email' : 'empty';
+    const showError = (field, text) => {
+      const slot = form.querySelector(`[data-error-for="${field.id}"]`);
+      if (!slot) return;
+      slot.textContent = text;
+      slot.hidden = !text;
+      field.setAttribute('aria-invalid', text ? 'true' : 'false');
+      if (text) field.setAttribute('aria-describedby', slot.id || (slot.id = `${field.id}-error`));
+    };
+    const check = (field) => {
+      const ok = field.checkValidity() && field.value.trim() !== '';
+      showError(field, ok ? '' : (messages(field) === 'email' ? form.dataset.emailMessage : form.dataset.requiredMessage));
+      return ok;
+    };
+    form.dataset.requiredMessage = document.documentElement.lang === 'id' ? 'Kolom ini ' + required + '.' : 'This field is ' + required + '.';
+    form.dataset.emailMessage = document.documentElement.lang === 'id' ? 'Masukkan alamat email yang valid.' : 'Enter a valid email address.';
+    const requiredFields = [...form.querySelectorAll('[required]')];
+    requiredFields.forEach((field) => field.addEventListener('blur', () => { if (field.value) check(field); }));
+    requiredFields.forEach((field) => field.addEventListener('input', () => { if (field.getAttribute('aria-invalid') === 'true') check(field); }));
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (form.querySelector('[name="website"]').value) return; // honeypot filled: a bot, drop silently
+      const results = requiredFields.map(check);
+      const firstBad = requiredFields[results.indexOf(false)];
+      if (firstBad) { firstBad.focus(); return; }
+      // UI only: nothing is sent. See the TODO above.
+      form.hidden = true;
+      success.hidden = false;
+      success.focus();
+    });
+    root.querySelector('[data-reset]').addEventListener('click', () => {
+      form.reset();
+      requiredFields.forEach((field) => showError(field, ''));
+      success.hidden = true;
+      form.hidden = false;
+      form.querySelector('input[name="name"]').focus();
+    });
+  }
+</script>
+
+<style>
+  .contact-form{padding:clamp(24px,3.5vw,48px);border-radius:var(--radius);background:var(--surface-raised);color:var(--ink)}
+  form[hidden],.success[hidden]{display:none}
+  fieldset{min-width:0;margin:0 0 var(--s4);padding:0;border:0}
+  legend{margin-bottom:var(--s2);padding:0;font-weight:700;font-size:1.125rem}
+  .chips{display:flex;flex-wrap:wrap;gap:var(--s1)}
+  .chip{position:relative;display:inline-flex}
+  .chip input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+  .chip span{display:inline-flex;align-items:center;min-height:44px;padding:0 var(--s2);border:2px solid var(--line);border-radius:var(--radius);background:#fff;font-weight:600;font-size:1rem}
+  .chip:hover span{border-color:var(--blue)}
+  .chip input:checked+span{border-color:var(--blue-deep);background:var(--blue-deep);color:#fff}
+  .chip input:focus-visible+span{outline:3px solid var(--blue);outline-offset:3px}
+  .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3) var(--s3)}
+  .field{display:grid;gap:6px;align-content:start}
+  .field.wide{grid-column:1 / -1}
+  .field>label{font-weight:700;font-size:1rem}
+  .req{color:var(--blue-deep)}
+  input[type='text'],input[type='email'],input[type='tel'],textarea{width:100%;min-height:52px;padding:12px var(--s2);border:2px solid var(--line);border-radius:var(--radius);background:#fff;color:var(--ink);font:1.0625rem/1.4 var(--font-body)}
+  textarea{min-height:140px;resize:vertical}
+  input:focus-visible,textarea:focus-visible{border-color:var(--blue);outline:3px solid var(--blue);outline-offset:0}
+  input[aria-invalid='true'],textarea[aria-invalid='true']{border-color:#a3260f}
+  .error{margin:0;min-height:1.2em;color:#a3260f;font-size:.9375rem;font-weight:600}
+  .error[hidden]{display:block;visibility:hidden}
+  .trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  .submit{width:100%;margin-top:var(--s3);min-height:60px;font-size:1.25rem;cursor:pointer}
+  .todo{margin:var(--s2) 0 0;font-size:.9375rem;line-height:1.7;color:var(--muted)}
+  .success{padding:var(--s4) 0;outline:none}
+  .success h3{margin:0 0 var(--s2);font-size:var(--t-h3)}
+  .success p{margin:0 0 var(--s3);color:var(--muted)}
+  .secondary{border-color:var(--blue-deep);background:transparent;color:var(--blue-deep);cursor:pointer}
+  .secondary:hover{background:var(--surface)}
+  @media (max-width:700px){.fields{grid-template-columns:1fr}}
+</style>

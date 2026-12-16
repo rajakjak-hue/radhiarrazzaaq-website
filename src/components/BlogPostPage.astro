@@ -19,7 +19,7 @@ const publishIso = entry.data.publishDate.toISOString();
 const formattedDate = new Intl.DateTimeFormat(dateLocale, {
   day: 'numeric', month: 'long', year: 'numeric',
 }).format(entry.data.publishDate);
-const ctaUrl = `${locale === 'en' ? '/' : '/id/'}?from=blog-${entry.data.slug}#enquiry-open`;
+const ctaUrl = `${locale === 'en' ? '/' : '/id/'}?from=blog-${entry.data.slug}#contact`;
 const meta = {
   title: entry.data.seoTitle,
   description: entry.data.seoDescription,
