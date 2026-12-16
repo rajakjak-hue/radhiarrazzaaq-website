@@ -10,7 +10,8 @@ const englishHomeCopy = {
   hero: {
     titleStart: 'Let’s Grow Your',
     titleHighlight: 'Trial Bookings',
-    audience: 'For education businesses running paid ads.',
+    eyebrow: 'FOR EDUCATION BUSINESSES RUNNING PAID ADS',
+    audience: 'I connect Google Ads, lead qualification and follow-up, so more enquiries become booked trials.',
     photoAlt: 'Radhi Arrazzaaq',
     photoCaption: 'Radhi Arrazzaaq, Google Ads and lead flow specialist',
     cta: 'Discuss Your Lead Flow',
@@ -28,6 +29,34 @@ const englishHomeCopy = {
     title: 'Hi, I’m Radhi.',
     photoSlots: ['[PHOTO: Radhi at work]', '[PHOTO: workshop or talk, optional]'],
   },
+  proof: {
+    eyebrow: 'PROOF',
+    title: 'Where the experience comes from',
+    clients: {
+      label: 'Selected clients',
+      note: 'Client names stay private. Each card describes the business and the work.',
+      items: [
+        { descriptor: 'SaaS for Doctors', industry: 'Healthcare SaaS', service: 'Google Ads, Meta Ads and lead qualification' },
+        { descriptor: '[CLIENT TYPE: for example, language school]', industry: '[INDUSTRY]', service: '[SERVICE: what you did for them]' },
+        { descriptor: '[CLIENT TYPE: for example, education business]', industry: '[INDUSTRY]', service: '[SERVICE: what you did for them]' },
+      ],
+    },
+    timeline: {
+      label: 'Experience',
+      items: [
+        { range: '[YEAR] to present', role: '[ROLE] at [EMPLOYER: confirm whether the name can be shown]', type: '[TYPE: for example, full-time or freelance]' },
+        { range: '[YEAR] to [YEAR]', role: '[ROLE] on a lead flow for a SaaS for Doctors', type: '[TYPE: for example, freelance project]' },
+        { range: '2024', role: 'SEO article writer', type: '[TYPE: for example, freelance]' },
+      ],
+    },
+    testimonials: {
+      label: 'What people say',
+      items: [
+        { quote: '[TESTIMONIAL: one or two real sentences, with the person’s permission]', who: '[NAME, ROLE, BUSINESS TYPE]' },
+        { quote: '[TESTIMONIAL: one or two real sentences, with the person’s permission]', who: '[NAME, ROLE, BUSINESS TYPE]' },
+      ],
+    },
+  },
   leadFlow: {
     eyebrow: 'THE LEAD FLOW',
     title: 'Four steps decide whether an ad click becomes a booked trial',
@@ -42,11 +71,9 @@ const englishHomeCopy = {
   },
   work: {
     eyebrow: 'WORK',
-    title: 'Evidence, with the baseline stated',
+    title: 'One case study, with the baseline stated',
     intro: 'Early-stage work, shared with small samples and the outside factors that affected it.',
     cardLabel: 'FEATURED CASE STUDY',
-    logos: { label: 'Worked with', slots: ['[CLIENT LOGO]', '[CLIENT LOGO]', '[CLIENT LOGO]', '[CLIENT LOGO]'], note: 'Add logos only with the client’s permission.' },
-    testimonial: { label: 'What clients say', quote: '[TESTIMONIAL: one or two real sentences, with the client’s permission]', who: '[NAME, ROLE, BUSINESS]' },
   },
   how: {
     eyebrow: 'HOW I WORK',
@@ -96,7 +123,8 @@ const indonesianHomeCopy: HomeCopy = {
   hero: {
     titleStart: 'Mari Tingkatkan',
     titleHighlight: 'Booking Trial Anda',
-    audience: 'Untuk bisnis edukasi yang memasang iklan berbayar.',
+    eyebrow: 'UNTUK BISNIS EDUKASI YANG MEMASANG IKLAN BERBAYAR',
+    audience: 'Saya menghubungkan Google Ads, kualifikasi lead, dan follow-up, supaya lebih banyak enquiry menjadi booking trial.',
     photoAlt: 'Radhi Arrazzaaq',
     photoCaption: 'Radhi Arrazzaaq, spesialis Google Ads dan alur lead',
     cta: 'Bahas Alur Lead Bisnis Anda',
@@ -114,6 +142,34 @@ const indonesianHomeCopy: HomeCopy = {
     title: 'Halo, saya Radhi.',
     photoSlots: ['[FOTO: Radhi saat bekerja]', '[FOTO: workshop atau talk, opsional]'],
   },
+  proof: {
+    eyebrow: 'BUKTI',
+    title: 'Dari mana pengalaman ini berasal',
+    clients: {
+      label: 'Klien pilihan',
+      note: 'Nama klien dirahasiakan. Setiap kartu menjelaskan bisnis dan pekerjaannya.',
+      items: [
+        { descriptor: 'SaaS untuk Dokter', industry: 'SaaS Kesehatan', service: 'Google Ads, Meta Ads, dan kualifikasi lead' },
+        { descriptor: '[JENIS KLIEN: misalnya sekolah bahasa]', industry: '[INDUSTRI]', service: '[LAYANAN: apa yang Anda kerjakan]' },
+        { descriptor: '[JENIS KLIEN: misalnya bisnis edukasi]', industry: '[INDUSTRI]', service: '[LAYANAN: apa yang Anda kerjakan]' },
+      ],
+    },
+    timeline: {
+      label: 'Pengalaman',
+      items: [
+        { range: '[TAHUN] sampai sekarang', role: '[PERAN] di [PEMBERI KERJA: konfirmasi apakah nama boleh ditampilkan]', type: '[JENIS: misalnya penuh waktu atau freelance]' },
+        { range: '[TAHUN] sampai [TAHUN]', role: '[PERAN] untuk alur lead sebuah SaaS untuk Dokter', type: '[JENIS: misalnya proyek freelance]' },
+        { range: '2024', role: 'Penulis artikel SEO', type: '[JENIS: misalnya freelance]' },
+      ],
+    },
+    testimonials: {
+      label: 'Kata mereka',
+      items: [
+        { quote: '[TESTIMONI: satu atau dua kalimat asli, dengan izin yang bersangkutan]', who: '[NAMA, JABATAN, JENIS BISNIS]' },
+        { quote: '[TESTIMONI: satu atau dua kalimat asli, dengan izin yang bersangkutan]', who: '[NAMA, JABATAN, JENIS BISNIS]' },
+      ],
+    },
+  },
   leadFlow: {
     eyebrow: 'ALUR LEAD',
     title: 'Empat langkah yang menentukan apakah klik iklan jadi booking trial',
@@ -128,11 +184,9 @@ const indonesianHomeCopy: HomeCopy = {
   },
   work: {
     eyebrow: 'KARYA',
-    title: 'Bukti, dengan baseline yang jelas',
+    title: 'Satu studi kasus, dengan baseline yang jelas',
     intro: 'Pekerjaan tahap awal, dibagikan dengan sampel kecil dan faktor luar yang memengaruhinya.',
     cardLabel: 'STUDI KASUS PILIHAN',
-    logos: { label: 'Pernah bekerja dengan', slots: ['[LOGO KLIEN]', '[LOGO KLIEN]', '[LOGO KLIEN]', '[LOGO KLIEN]'], note: 'Tambahkan logo hanya dengan izin klien.' },
-    testimonial: { label: 'Kata klien', quote: '[TESTIMONI: satu atau dua kalimat asli, dengan izin klien]', who: '[NAMA, JABATAN, BISNIS]' },
   },
   how: {
     eyebrow: 'CARA KERJA SAYA',

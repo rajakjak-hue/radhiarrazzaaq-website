@@ -36,16 +36,16 @@ const prefix = en ? '' : '/id';
 </footer>
 
 <style>
-  .site-footer{margin-top:0;background:var(--ink);color:#e6ecee}
-  .footer-inner{width:min(var(--container),100%);margin:0 auto;padding:var(--s6) var(--gutter) var(--s5);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:var(--s4) var(--s6)}
-  .footer-line{margin:0;display:grid;gap:var(--s1);font-size:1.125rem;line-height:1.5;color:#c7d1d5}
-  .footer-brand{display:inline-flex;align-items:center;min-height:44px;color:#fff;font:600 2rem/1 var(--font-heading);text-decoration:none}
+  .site-footer{background:var(--ink);color:#c9c9c9}
+  .footer-inner{width:min(var(--container),100%);margin:0 auto;padding:var(--s6) var(--gutter) var(--s4);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:var(--s4) var(--s6)}
+  .footer-line{margin:0;display:grid;gap:var(--s1);font-size:1rem;line-height:1.5}
+  .footer-brand{display:inline-flex;align-items:center;min-height:44px;color:#fff;font:700 1.5rem/1 var(--font-heading);letter-spacing:-.03em;text-decoration:none}
   .footer-links{display:flex;flex-wrap:wrap;gap:0 var(--s3);align-content:start;justify-content:flex-end}
-  .footer-links a,.footer-lang a{display:inline-flex;align-items:center;min-height:44px;color:#fff;font-size:1.0625rem;font-weight:600;text-underline-offset:5px}
-  .footer-links a:hover,.footer-lang a:hover{color:var(--accent)}
-  .footer-meta{grid-column:1 / -1;margin:0;padding-top:var(--s3);border-top:1px solid #ffffff2e;display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--s1) var(--s3);align-items:center;color:#c7d1d5;font-size:.9375rem}
-  .footer-lang{display:inline-flex;gap:var(--s1);align-items:center;font-weight:600}
+  .footer-links a,.footer-lang a{display:inline-flex;align-items:center;min-height:44px;color:#fff;font-size:.9375rem;font-weight:500;text-underline-offset:5px}
+  .footer-links a:hover,.footer-lang a:hover{color:var(--blue-on-dark)}
+  .footer-meta{grid-column:1 / -1;margin:0;padding-top:var(--s3);border-top:1px solid #ffffff33;display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--s1) var(--s3);align-items:center;font-size:.875rem}
+  .footer-lang{display:inline-flex;gap:var(--s1);align-items:center;font-weight:500}
   .footer-lang [aria-current='page']{color:#fff}
-  .site-footer :focus-visible{outline-color:var(--accent)}
+  .site-footer :focus-visible{outline-color:var(--blue-on-dark)}
   @media(max-width:760px){.footer-inner{grid-template-columns:1fr}.footer-links{justify-content:flex-start}}
 </style>
